@@ -1,0 +1,15 @@
+# Never commit CyberArk software, licenses, keys or credentials
+*.zip
+*.exe
+*.msi
+License.xml
+*.key
+Server.key
+RecPrv.key
+*.cred
+*.ini
+CredFiles/
+Keys/
+# Raw, unredacted screenshots
+raw-screenshots/
+.DS_Store
