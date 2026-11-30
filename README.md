@@ -19,11 +19,14 @@
 [![DR](https://img.shields.io/badge/DR_replication-Confirmed-2DA44E?style=for-the-badge)](#results)
 [![What broke](https://img.shields.io/badge/Things_that_broke-9-CF222E?style=for-the-badge)](#what-broke-and-how-i-fixed-it)
 
-*Part 1 of the Meridian PAM Program series. Next: Safes, RBAC and REST onboarding (in progress)*
+*Part 1 of the Meridian PAM Program series. Next: [Safes, LDAP RBAC and REST onboarding](https://github.com/ZayLinux26/cyberark-safes-rbac-rest-onboarding)*
 
 </div>
 
 ---
+
+> [!TIP]
+> **Part 2 is live.** [Safes, LDAP RBAC and REST onboarding](https://github.com/ZayLinux26/cyberark-safes-rbac-rest-onboarding) puts this platform to work: tiered Safes from CSV, CPM drift caught and reconciled, a compliance report, Jira tickets on CPM failure, and Entra SSO with MFA into PVWA.
 
 I built a complete self-hosted CyberArk Privileged Access Manager stack from bare Windows Server installs: the Digital Vault, the Password Vault Web Access portal (PVWA), the Central Policy Manager (CPM), Privileged Session Manager (PSM), and a Disaster Recovery Vault that replicates from the primary. Every component runs with CyberArk's hardening turned on. The PVWA portal is served over HTTPS with a certificate issued by the lab's own enterprise CA, not a self-signed one. The DR Vault pulled every Safe from the primary and kept replicating metadata after the first cycle.
 
@@ -409,7 +412,7 @@ All guests are Windows Server 2022 Generation 2 VMs with static memory and autom
 | F2 | Operator keys sit on the Vault's C: drive | Anyone with disk access to the Vault server has the keys | Accepted lab exception. Production uses removable media or an HSM |
 | F3 | Demo Operator keys from the kit are in use | Keys are not unique to this install | Accepted lab exception. Production generates its own keys |
 | F4 | DR failover has not been tested | Recovery is proven for replication only, not for switchover | Open. Planned for the Vault Operations Runbook |
-| F5 | PVWA LDAP auth is enabled but not configured | Only CyberArk-auth users can log in | Open. Planned for Part 2 |
+| F5 | PVWA LDAP auth is enabled but not configured | Only CyberArk-auth users can log in | Fixed in [Part 2](https://github.com/ZayLinux26/cyberark-safes-rbac-rest-onboarding) |
 | F6 | The Azure host is reachable on RDP 3389 from the internet, from one IP | Exposure if that IP changes hands | Accepted for the lab. Production uses Bastion or a VPN |
 | F7 | Everything runs on one host | One failure takes out primary and DR together | Accepted lab exception. DR shows the mechanism, not real site separation |
 | F8 | PSMP (SSH proxy) and PTA are not in the kit | No SSH session brokering or threat analytics yet | Accepted. Tracked as stretch items |
@@ -543,7 +546,7 @@ The full log is in [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## What I'd do next
 
-1. Part 2: Safe design for Meridian, Vault RBAC, LDAP integration, bulk onboarding through the REST API, and compliance reporting.
+1. **Done:** [Part 2](https://github.com/ZayLinux26/cyberark-safes-rbac-rest-onboarding): Safe design for Meridian, Vault RBAC, LDAP integration, bulk onboarding through the REST API, compliance reporting, Jira on CPM failure, and Entra SSO with MFA.
 2. Vault Operations Runbook: health checks, backup and restore of a deleted Safe, break-glass, DR failover and failback, and the upgrade plan.
 3. Replace the Vault's self-signed certificate (F1).
 4. Resize the host to E8s_v5 once the quota ticket clears.
@@ -617,11 +620,11 @@ Installers, `License.xml`, `Server.key`, `RecPrv.key`, cred files and passwords 
 
 [![Part 1, you are here](https://img.shields.io/badge/Part_1-You_are_here-0078D4?style=for-the-badge)](#top)
  &#8594; 
-![Part 2](https://img.shields.io/badge/Part_2-Safes_RBAC_REST-30363D?style=for-the-badge)
+[![Part 2](https://img.shields.io/badge/Part_2-Safes_RBAC_REST-30363D?style=for-the-badge)](https://github.com/ZayLinux26/cyberark-safes-rbac-rest-onboarding)
  &#8594; 
 ![Part 3](https://img.shields.io/badge/Part_3-CPM_PSM_Break--glass-30363D?style=for-the-badge)
 
-<sub>Part 1 builds the platform. Part 2 puts Safes and accounts on it. Part 3 extends rotation, sessions and break-glass.</sub>
+<sub>Part 1 builds the platform. Part 2 puts Safes, accounts and controls on it. Part 3 extends rotation, sessions and break-glass.</sub>
 
 ## Let's talk identity
 
